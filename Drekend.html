@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="fr" data-lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DREKEND WRLD — Rejoignez la communauté</title>
+<meta name="description" content="DREKEND WRLD — inspirations exclusives, chaque jour, dans un seul groupe.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --white:#FFFFFF;
+  --blue:#0A66FF;
+  --blue-2:#3D8BFF;
+  --black:#111111;
+  --ink:#0B0D12;
+  --red:#E60023;
+  --glass:rgba(255,255,255,0.06);
+  --glass-border:rgba(255,255,255,0.14);
+  --radius-xl:32px;
+  --radius-lg:24px;
+  --radius-md:16px;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:'Poppins',sans-serif;
+  background:var(--ink);
+  color:var(--white);
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+@media (prefers-reduced-motion: reduce){
+  *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; scroll-behavior:auto !important;}
+}
+a{text-decoration:none;color:inherit;}
+button{font-family:inherit;border:none;cursor:pointer;}
+img,svg{display:block;}
+::selection{background:var(--blue);color:var(--white);}
+
+/* ===== Focus visibility ===== */
+a:focus-visible, button:focus-visible{
+  outline:2px solid var(--blue-2);
+  outline-offset:3px;
+  border-radius:8px;
+}
+
+/* ===== Scrollbar ===== */
+::-webkit-scrollbar{width:10px;}
+::-webkit-scrollbar-track{background:var(--ink);}
+::-webkit-scrollbar-thumb{background:linear-gradient(var(--blue),var(--red));border-radius:10px;}
+
+/* ===== Top Nav ===== */
+.nav{
+  position:fixed; top:0; left:0; right:0; z-index:100;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:22px clamp(20px,5vw,64px);
+  background:rgba(11,13,18,0.55);
+  backdrop-filter:blur(18px) saturate(140%);
+  -webkit-backdrop-filter:blur(18px) saturate(140%);
+  border-bottom:1px solid rgba(255,255,255,0.06);
+  transition:padding .4s var(--ease), background .4s var(--ease);
+}
+.nav.scrolled{padding:14px clamp(20px,5vw,64px); background:rgba(11,13,18,0.82);}
+.nav-logo{
+  font-weight:800; font-size:1.15rem; letter-spacing:0.5px;
+  display:flex; align-items:center; gap:10px;
+}
+.nav-logo .dot{
+  width:10px;height:10px;border-radius:50%;
+  background:radial-gradient(circle at 30% 30%, var(--blue-2), var(--blue));
+  box-shadow:0 0 14px var(--blue), 0 0 30px rgba(10,102,255,0.5);
+}
+.lang-switch{
+  display:flex; gap:4px;
+  background:var(--glass);
+  border:1px solid var(--glass-border);
+  padding:5px; border-radius:100px;
+  backdrop-filter:blur(10px);
+}
+.lang-btn{
+  padding:7px 13px; border-radius:100px; font-size:0.82rem; font-weight:600;
+  background:transparent; color:rgba(255,255,255,0.6);
+  transition:all .3s var(--ease);
+  display:flex; align-items:center; gap:6px;
+}
+.lang-btn.active{background:var(--blue); color:#fff; box-shadow:0 4px 16px rgba(10,102,255,0.45);}
+.lang-btn:hover:not(.active){color:#fff; background:rgba(255,255,255,0.08);}
+
+/* ===== Hero ===== */
+.hero{
+  position:relative; min-height:100vh;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  text-align:center; padding:140px 24px 100px;
+  overflow:hidden;
+  isolation:isolate;
+}
+.hero-bg{
+  position:absolute; inset:0; z-index:-3;
+  background:
+    radial-gradient(ellipse 80% 60% at 20% 0%, rgba(10,102,255,0.35), transparent 60%),
+    radial-gradient(ellipse 70% 55% at 85% 20%, rgba(230,0,35,0.22), transparent 55%),
+    radial-gradient(ellipse 90% 70% at 50% 100%, rgba(10,102,255,0.25), transparent 60%),
+    var(--ink);
+  background-size:200% 200%;
+  animation:aurora 18s ease-in-out infinite;
+}
+@keyframes aurora{
+  0%,100%{background-position:0% 50%;}
+  50%{background-position:100% 50%;}
+}
+.hero-grain{
+  position:absolute; inset:0; z-index:-2; opacity:0.4; pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+}
+#particles-canvas{position:absolute; inset:0; z-index:-1; pointer-events:none;}
+
+.pin-field{position:absolute; inset:0; z-index:-1; pointer-events:none;}
+.pin-mark{
+  position:absolute; opacity:0.16;
+  filter:drop-shadow(0 0 18px rgba(10,102,255,0.35));
+  animation:floaty 9s ease-in-out infinite;
+}
+@keyframes floaty{
+  0%,100%{transform:translateY(0) rotate(0deg);}
+  50%{transform:translateY(-26px) rotate(6deg);}
+}
+
+.bubble{
+  position:absolute; border-radius:50%; pointer-events:none;
+  background:radial-gradient(circle at 35% 30%, rgba(255,255,255,0.5), rgba(10,102,255,0.05) 70%);
+  backdrop-filter:blur(2px);
+  animation:rise linear infinite;
+}
+@keyframes rise{
+  0%{transform:translateY(0) translateX(0); opacity:0;}
+  10%{opacity:0.5;}
+  90%{opacity:0.35;}
+  100%{transform:translateY(-120vh) translateX(20px); opacity:0;}
+}
+
+.eyebrow{
+  display:inline-flex; align-items:center; gap:8px;
+  padding:9px 18px; border-radius:100px;
+  background:var(--glass); border:1px solid var(--glass-border);
+  backdrop-filter:blur(12px);
+  font-size:0.78rem; font-weight:600; letter-spacing:1.5px; text-transform:uppercase;
+  color:rgba(255,255,255,0.75);
+  margin-bottom:32px;
+  opacity:0; animation:reveal .9s var(--ease) 0.1s forwards;
+}
+.eyebrow .pulse-dot{
+  width:7px;height:7px;border-radius:50%;background:var(--red);
+  box-shadow:0 0 0 0 rgba(230,0,35,0.7);
+  animation:pulse-ring 2s infinite;
+}
+@keyframes pulse-ring{
+  0%{box-shadow:0 0 0 0 rgba(230,0,35,0.55);}
+  70%{box-shadow:0 0 0 10px rgba(230,0,35,0);}
+  100%{box-shadow:0 0 0 0 rgba(230,0,35,0);}
+}
+
+.hero h1{
+  font-size:clamp(3rem, 10vw, 7.5rem);
+  font-weight:900; letter-spacing:-0.03em; line-height:0.95;
+  background:linear-gradient(180deg, #fff 30%, rgba(255,255,255,0.65));
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+  opacity:0; animation:reveal 1s var(--ease) 0.25s forwards;
+  text-wrap:balance;
+}
+.hero h1 .accent{
+  background:linear-gradient(100deg, var(--blue-2), var(--red) 80%);
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+}
+.hero p.sub{
+  max-width:620px; margin:28px auto 0;
+  font-size:clamp(1.05rem, 2vw, 1.3rem); font-weight:400; line-height:1.6;
+  color:rgba(255,255,255,0.68);
+  opacity:0; animation:reveal 1s var(--ease) 0.42s forwards;
+}
+@keyframes reveal{
+  from{opacity:0; transform:translateY(28px) scale(0.98); filter:blur(6px);}
+  to{opacity:1; transform:translateY(0) scale(1); filter:blur(0);}
+}
+
+.cta-wrap{margin-top:52px; opacity:0; animation:reveal 1s var(--ease) 0.6s forwards;}
+.cta-btn{
+  position:relative; display:inline-flex; align-items:center; gap:14px;
+  padding:22px 40px; border-radius:100px;
+  background:linear-gradient(135deg, var(--blue-2), var(--blue) 60%, #063fb8);
+  color:#fff; font-weight:700; font-size:clamp(0.95rem,2vw,1.15rem);
+  box-shadow:0 12px 40px -8px rgba(10,102,255,0.65), 0 0 0 1px rgba(255,255,255,0.08) inset;
+  overflow:hidden; isolation:isolate;
+  transition:transform .35s var(--ease), box-shadow .35s var(--ease);
+  animation:cta-pulse 3.2s ease-in-out infinite;
+}
+@keyframes cta-pulse{
+  0%,100%{box-shadow:0 12px 40px -8px rgba(10,102,255,0.65), 0 0 0 1px rgba(255,255,255,0.08) inset;}
+  50%{box-shadow:0 16px 56px -6px rgba(10,102,255,0.9), 0 0 0 1px rgba(255,255,255,0.12) inset;}
+}
+.cta-btn:hover{transform:translateY(-4px) scale(1.03);}
+.cta-btn::before{
+  content:''; position:absolute; inset:0; z-index:-1;
+  background:linear-gradient(120deg, transparent 30%, rgba(255,255,255,0.55), transparent 70%);
+  transform:translateX(-120%) skewX(-20deg);
+  transition:transform .8s var(--ease);
+}
+.cta-btn:hover::before{transform:translateX(120%) skewX(-20deg);}
+.cta-btn .wa-icon{
+  width:26px; height:26px; flex-shrink:0;
+}
+.ripple{position:absolute; border-radius:50%; background:rgba(255,255,255,0.5); transform:scale(0); animation:ripple-anim .7s ease-out; pointer-events:none;}
+@keyframes ripple-anim{to{transform:scale(3.5); opacity:0;}}
+
+.hero-meta{
+  margin-top:22px; font-size:0.82rem; color:rgba(255,255,255,0.45);
+  opacity:0; animation:reveal 1s var(--ease) 0.75s forwards;
+  display:flex; align-items:center; gap:8px; justify-content:center;
+}
+.avatars{display:flex; margin-right:4px;}
+.avatars span{
+  width:24px;height:24px;border-radius:50%; margin-left:-8px;
+  border:2px solid var(--ink);
+  background:linear-gradient(135deg, var(--blue-2), var(--red));
+}
+
+.scroll-cue{
+  position:absolute; bottom:36px; left:50%; transform:translateX(-50%);
+  display:flex; flex-direction:column; align-items:center; gap:8px;
+  opacity:0.5; font-size:0.7rem; letter-spacing:2px; text-transform:uppercase;
+  animation:bob 2.4s ease-in-out infinite;
+}
+@keyframes bob{0%,100%{transform:translate(-50%,0);}50%{transform:translate(-50%,8px);}}
+.scroll-cue .line{width:1px;height:34px;background:linear-gradient(var(--white),transparent);}
+
+/* ===== Sections shared ===== */
+section{position:relative; padding:120px clamp(20px,6vw,80px);}
+.section-head{max-width:680px; margin:0 auto 64px; text-align:center;}
+.section-tag{
+  display:inline-block; font-size:0.78rem; font-weight:700; letter-spacing:2px; text-transform:uppercase;
+  color:var(--blue-2); margin-bottom:16px;
+}
+.section-head h2{
+  font-size:clamp(2.1rem,4.5vw,3.4rem); font-weight:800; letter-spacing:-0.02em; line-height:1.1;
+}
+.section-head p{margin-top:18px; color:rgba(255,255,255,0.6); font-size:1.05rem; line-height:1.6;}
+
+.reveal-up{opacity:0; transform:translateY(40px); transition:opacity .8s var(--ease), transform .8s var(--ease);}
+.reveal-up.in-view{opacity:1; transform:translateY(0);}
+
+/* ===== Community cards ===== */
+.cards-grid{
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:24px; max-width:1180px; margin:0 auto;
+}
+.card{
+  position:relative; padding:36px 30px; border-radius:var(--radius-lg);
+  background:linear-gradient(160deg, rgba(255,255,255,0.08), rgba(255,255,255,0.02));
+  border:1px solid var(--glass-border);
+  backdrop-filter:blur(16px);
+  transition:transform .5s var(--ease), border-color .5s var(--ease), background .5s var(--ease);
+  transform-style:preserve-3d;
+  overflow:hidden;
+}
+.card::after{
+  content:''; position:absolute; inset:0; border-radius:inherit; opacity:0;
+  background:radial-gradient(220px circle at var(--mx,50%) var(--my,50%), rgba(10,102,255,0.25), transparent 60%);
+  transition:opacity .4s;
+  pointer-events:none;
+}
+.card:hover::after{opacity:1;}
+.card:hover{border-color:rgba(10,102,255,0.5); transform:translateY(-8px);}
+.card-icon{
+  width:52px; height:52px; border-radius:16px; margin-bottom:22px;
+  display:flex; align-items:center; justify-content:center;
+  background:linear-gradient(135deg, var(--blue), var(--blue-2));
+  box-shadow:0 8px 24px -6px rgba(10,102,255,0.6);
+}
+.card h3{font-size:1.2rem; font-weight:700; margin-bottom:10px;}
+.card p{color:rgba(255,255,255,0.6); font-size:0.94rem; line-height:1.6;}
+.card .num{
+  position:absolute; top:24px; right:28px; font-size:2.4rem; font-weight:800;
+  color:rgba(255,255,255,0.06); font-family:'Poppins',sans-serif;
+}
+
+/* ===== Showcase / visual effects section ===== */
+.showcase{
+  display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:center;
+  max-width:1180px; margin:0 auto;
+}
+@media (max-width:860px){.showcase{grid-template-columns:1fr; gap:44px;}}
+.showcase-visual{
+  position:relative; aspect-ratio:1/1; border-radius:var(--radius-xl);
+  background:linear-gradient(160deg, rgba(10,102,255,0.16), rgba(230,0,35,0.08));
+  border:1px solid var(--glass-border);
+  overflow:hidden; display:flex; align-items:center; justify-content:center;
+}
+.orb{
+  position:absolute; border-radius:50%; filter:blur(2px);
+  animation:orbit 14s linear infinite;
+}
+.orb.o1{width:120px;height:120px; background:radial-gradient(circle at 30% 30%, rgba(61,139,255,0.9), transparent 70%); top:10%; left:10%;}
+.orb.o2{width:90px;height:90px; background:radial-gradient(circle at 30% 30%, rgba(230,0,35,0.8), transparent 70%); bottom:14%; right:14%; animation-duration:18s; animation-direction:reverse;}
+.orb.o3{width:60px;height:60px; background:radial-gradient(circle at 30% 30%, rgba(255,255,255,0.7), transparent 70%); top:50%; left:60%; animation-duration:10s;}
+@keyframes orbit{
+  from{transform:rotate(0deg) translateX(30px) rotate(0deg);}
+  to{transform:rotate(360deg) translateX(30px) rotate(-360deg);}
+}
+.center-mark{
+  width:120px; height:120px; border-radius:32px;
+  background:linear-gradient(135deg, rgba(255,255,255,0.14), rgba(255,255,255,0.02));
+  border:1px solid var(--glass-border);
+  backdrop-filter:blur(20px);
+  display:flex; align-items:center; justify-content:center;
+  box-shadow:0 20px 60px -20px rgba(10,102,255,0.6);
+}
+.showcase-text .section-tag{margin-bottom:14px;}
+.showcase-text h2{font-size:clamp(2rem,4vw,2.8rem); font-weight:800; letter-spacing:-0.02em; margin-bottom:22px; line-height:1.15;}
+.showcase-text p{color:rgba(255,255,255,0.62); line-height:1.7; margin-bottom:28px;}
+.feature-list{display:flex; flex-direction:column; gap:16px;}
+.feature-list li{display:flex; gap:14px; align-items:flex-start; list-style:none; color:rgba(255,255,255,0.82); font-size:0.98rem;}
+.feature-list .check{
+  flex-shrink:0; width:22px;height:22px; border-radius:50%; margin-top:2px;
+  background:linear-gradient(135deg, var(--blue-2), var(--blue));
+  display:flex; align-items:center; justify-content:center;
+}
+
+/* ===== Final CTA band ===== */
+.cta-band{
+  position:relative; margin:40px clamp(16px,4vw,48px) 0; padding:90px clamp(24px,6vw,80px);
+  border-radius:40px; text-align:center; overflow:hidden;
+  background:linear-gradient(150deg, #0d1a3a, #0a0c12 60%);
+  border:1px solid rgba(255,255,255,0.08);
+}
+.cta-band::before{
+  content:''; position:absolute; inset:-40%; z-index:0;
+  background:radial-gradient(circle at 30% 20%, rgba(10,102,255,0.4), transparent 55%),
+             radial-gradient(circle at 80% 80%, rgba(230,0,35,0.25), transparent 50%);
+  animation:aurora 14s ease-in-out infinite;
+}
+.cta-band > *{position:relative; z-index:1;}
+.cta-band h2{font-size:clamp(2rem,5vw,3.2rem); font-weight:800; letter-spacing:-0.02em; margin-bottom:18px;}
+.cta-band p{color:rgba(255,255,255,0.65); max-width:520px; margin:0 auto 40px; font-size:1.05rem;}
+
+/* ===== Footer ===== */
+footer{
+  padding:56px clamp(20px,6vw,80px) 40px;
+  border-top:1px solid rgba(255,255,255,0.07);
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:24px;
+}
+.footer-logo{display:flex; align-items:center; gap:10px; font-weight:800; font-size:1.05rem;}
+.footer-copy{color:rgba(255,255,255,0.45); font-size:0.85rem;}
+.to-top{
+  width:46px;height:46px; border-radius:50%;
+  background:var(--glass); border:1px solid var(--glass-border);
+  display:flex; align-items:center; justify-content:center;
+  transition:transform .4s var(--ease), background .4s var(--ease);
+}
+.to-top:hover{background:var(--blue); transform:translateY(-4px);}
+
+/* magnetic helper */
+.magnetic{will-change:transform;}
+
+@media (max-width:520px){
+  .cta-btn{padding:18px 26px; width:100%; justify-content:center;}
+  .cta-wrap{width:100%;}
+}
+</style>
+</head>
+<body>
+
+<canvas id="particles-canvas"></canvas>
+
+<nav class="nav" id="nav">
+  <div class="nav-logo"><span class="dot"></span><span data-i18n="brand">DREKEND WRLD</span></div>
+  <div class="lang-switch" role="group" aria-label="Sélecteur de langue">
+    <button class="lang-btn active" data-lang-btn="fr">🇫🇷 FR</button>
+    <button class="lang-btn" data-lang-btn="en">🇬🇧 EN</button>
+    <button class="lang-btn" data-lang-btn="es">🇪🇸 ES</button>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grain"></div>
+  <div class="pin-field" id="pin-field"></div>
+
+  <div class="eyebrow"><span class="pulse-dot"></span><span data-i18n="eyebrow">Communauté privée · nouvelle chaque jour</span></div>
+
+  <h1 data-i18n-html="title">DREKEND <span class="accent">WRLD</span></h1>
+  <p class="sub" data-i18n="subtitle">Rejoignez notre communauté et découvrez des milliers d'inspirations exclusives chaque jour.</p>
+
+  <div class="cta-wrap">
+    <a class="cta-btn magnetic" id="ctaBtn" href="https://chat.whatsapp.com/CKwR7NBrtJS5GECSMKYFhs?s=cl&p=a&ilr=1" target="_blank" rel="noopener noreferrer">
+      <svg class="wa-icon" viewBox="0 0 32 32" fill="none"><path d="M16 3C9.4 3 4 8.4 4 15c0 2.4.7 4.6 1.9 6.5L4 29l7.7-1.9c1.9 1 4 1.6 6.3 1.6 6.6 0 12-5.4 12-12S22.6 3 16 3z" fill="#fff" fill-opacity="0.15"/><path d="M23.4 19.3c-.4-.2-2.2-1.1-2.5-1.2-.3-.1-.6-.2-.8.2-.2.3-.9 1.2-1.1 1.4-.2.2-.4.3-.8.1-.4-.2-1.6-.6-3.1-1.9-1.1-1-1.9-2.2-2.1-2.6-.2-.4 0-.6.2-.8.2-.2.4-.4.5-.7.2-.2.2-.4.3-.6.1-.2 0-.5 0-.7-.1-.2-.8-1.9-1.1-2.6-.3-.7-.6-.6-.8-.6h-.7c-.2 0-.6.1-1 .5-.3.4-1.3 1.3-1.3 3.1s1.3 3.6 1.5 3.9c.2.2 2.6 4 6.3 5.6.9.4 1.6.6 2.1.8.9.3 1.7.2 2.3.1.7-.1 2.2-.9 2.5-1.8.3-.9.3-1.6.2-1.8-.1-.2-.3-.3-.7-.4z" fill="#fff"/></svg>
+      <span data-i18n="cta">Rejoignez notre groupe WhatsApp</span>
+    </a>
+    <div class="hero-meta">
+      <span class="avatars"><span></span><span></span><span></span></span>
+      <span data-i18n="meta">membres actifs cette semaine</span>
+    </div>
+  </div>
+
+  <div class="scroll-cue"><div class="line"></div><span data-i18n="scroll">scroll</span></div>
+</header>
+
+<section id="community">
+  <div class="section-head reveal-up">
+    <span class="section-tag" data-i18n="tag1">Pourquoi nous rejoindre</span>
+    <h2 data-i18n="h2-1">Une communauté pensée pour l'inspiration</h2>
+    <p data-i18n="p2-1">Un espace unique, curé chaque jour, pour ne jamais manquer une idée.</p>
+  </div>
+  <div class="cards-grid">
+    <div class="card reveal-up">
+      <span class="num">01</span>
+      <div class="card-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M4 12h16M4 6h16M4 18h10" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></div>
+      <h3 data-i18n="c1-title">Milliers d'inspirations</h3>
+      <p data-i18n="c1-text">Un flux quotidien d'idées et de contenus exclusifs, sélectionnés pour vous.</p>
+    </div>
+    <div class="card reveal-up">
+      <span class="num">02</span>
+      <div class="card-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#fff" stroke-width="2"/><path d="M12 7v5l3 3" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></div>
+      <h3 data-i18n="c2-title">Fraîcheur quotidienne</h3>
+      <p data-i18n="c2-text">Un nouveau lot d'inspirations chaque jour, jamais deux fois le même contenu.</p>
+    </div>
+    <div class="card reveal-up">
+      <span class="num">03</span>
+      <div class="card-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M13 3L4 14h6l-1 7 9-11h-6l1-7z" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg></div>
+      <h3 data-i18n="c3-title">Tendances en avance</h3>
+      <p data-i18n="c3-text">Repérez ce qui va compter avant tout le monde, directement dans votre poche.</p>
+    </div>
+    <div class="card reveal-up">
+      <span class="num">04</span>
+      <div class="card-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M17 20v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2M10 10a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM23 20v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></div>
+      <h3 data-i18n="c4-title">Communauté active</h3>
+      <p data-i18n="c4-text">Échangez, partagez, discutez avec d'autres passionnés au quotidien.</p>
+    </div>
+  </div>
+</section>
+
+<section id="showcase">
+  <div class="showcase">
+    <div class="showcase-visual reveal-up">
+      <div class="orb o1"></div>
+      <div class="orb o2"></div>
+      <div class="orb o3"></div>
+      <div class="center-mark">
+        <span class="dot" style="width:16px;height:16px;"></span>
+      </div>
+    </div>
+    <div class="showcase-text reveal-up">
+      <span class="section-tag" data-i18n="tag2">L'expérience</span>
+      <h2 data-i18n="h2-2">Simple, direct, sans distraction</h2>
+      <p data-i18n="p2-2">Pas d'algorithme, pas de publicité, pas de bruit : uniquement l'essentiel, livré là où vous êtes déjà — WhatsApp.</p>
+      <ul class="feature-list">
+        <li><span class="check"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-6" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span data-i18n="f1">Accès immédiat après inscription</span></li>
+        <li><span class="check"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-6" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span data-i18n="f2">Contenu sélectionné à la main</span></li>
+        <li><span class="check"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-6" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span data-i18n="f3">Gratuit, sans engagement</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="join">
+  <div class="cta-band reveal-up">
+    <h2 data-i18n="h2-3">Prêt à rejoindre l'aventure ?</h2>
+    <p data-i18n="p2-3">Un seul clic vous sépare de la communauté DREKEND WRLD.</p>
+    <a class="cta-btn magnetic" href="https://chat.whatsapp.com/CKwR7NBrtJS5GECSMKYFhs?s=cl&p=a&ilr=1" target="_blank" rel="noopener noreferrer">
+      <svg class="wa-icon" viewBox="0 0 32 32" fill="none"><path d="M16 3C9.4 3 4 8.4 4 15c0 2.4.7 4.6 1.9 6.5L4 29l7.7-1.9c1.9 1 4 1.6 6.3 1.6 6.6 0 12-5.4 12-12S22.6 3 16 3z" fill="#fff" fill-opacity="0.15"/><path d="M23.4 19.3c-.4-.2-2.2-1.1-2.5-1.2-.3-.1-.6-.2-.8.2-.2.3-.9 1.2-1.1 1.4-.2.2-.4.3-.8.1-.4-.2-1.6-.6-3.1-1.9-1.1-1-1.9-2.2-2.1-2.6-.2-.4 0-.6.2-.8.2-.2.4-.4.5-.7.2-.2.2-.4.3-.6.1-.2 0-.5 0-.7-.1-.2-.8-1.9-1.1-2.6-.3-.7-.6-.6-.8-.6h-.7c-.2 0-.6.1-1 .5-.3.4-1.3 1.3-1.3 3.1s1.3 3.6 1.5 3.9c.2.2 2.6 4 6.3 5.6.9.4 1.6.6 2.1.8.9.3 1.7.2 2.3.1.7-.1 2.2-.9 2.5-1.8.3-.9.3-1.6.2-1.8-.1-.2-.3-.3-.7-.4z" fill="#fff"/></svg>
+      <span data-i18n="cta2">Rejoignez notre groupe WhatsApp</span>
+    </a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo"><span class="dot"></span> DREKEND WRLD</div>
+  <div class="footer-copy" data-i18n="footer">© 2026 DREKEND WRLD. Tous droits réservés.</div>
+  <a href="#top" class="to-top" id="toTop" aria-label="Retour en haut">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 19V5M5 12l7-7 7 7" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </a>
+</footer>
+
+<script>
+/* ============ i18n ============ */
+const translations = {
+  fr:{
+    brand:"DREKEND WRLD",
+    eyebrow:"Communauté privée · nouvelle chaque jour",
+    "title-html":'DREKEND <span class="accent">WRLD</span>',
+    subtitle:"Rejoignez notre communauté et découvrez des milliers d'inspirations exclusives chaque jour.",
+    cta:"Rejoignez notre groupe WhatsApp",
+    cta2:"Rejoignez notre groupe WhatsApp",
+    meta:"membres actifs cette semaine",
+    scroll:"scroll",
+    tag1:"Pourquoi nous rejoindre",
+    "h2-1":"Une communauté pensée pour l'inspiration",
+    "p2-1":"Un espace unique, curé chaque jour, pour ne jamais manquer une idée.",
+    "c1-title":"Milliers d'inspirations",
+    "c1-text":"Un flux quotidien d'idées et de contenus exclusifs, sélectionnés pour vous.",
+    "c2-title":"Fraîcheur quotidienne",
+    "c2-text":"Un nouveau lot d'inspirations chaque jour, jamais deux fois le même contenu.",
+    "c3-title":"Tendances en avance",
+    "c3-text":"Repérez ce qui va compter avant tout le monde, directement dans votre poche.",
+    "c4-title":"Communauté active",
+    "c4-text":"Échangez, partagez, discutez avec d'autres passionnés au quotidien.",
+    tag2:"L'expérience",
+    "h2-2":"Simple, direct, sans distraction",
+    "p2-2":"Pas d'algorithme, pas de publicité, pas de bruit : uniquement l'essentiel, livré là où vous êtes déjà — WhatsApp.",
+    f1:"Accès immédiat après inscription",
+    f2:"Contenu sélectionné à la main",
+    f3:"Gratuit, sans engagement",
+    "h2-3":"Prêt à rejoindre l'aventure ?",
+    "p2-3":"Un seul clic vous sépare de la communauté DREKEND WRLD.",
+    footer:"© 2026 DREKEND WRLD. Tous droits réservés."
+  },
+  en:{
+    brand:"DREKEND WRLD",
+    eyebrow:"Private community · refreshed daily",
+    "title-html":'DREKEND <span class="accent">WRLD</span>',
+    subtitle:"Join our community and discover thousands of exclusive inspirations every day.",
+    cta:"Join our WhatsApp group",
+    cta2:"Join our WhatsApp group",
+    meta:"active members this week",
+    scroll:"scroll",
+    tag1:"Why join us",
+    "h2-1":"A community built for inspiration",
+    "p2-1":"A unique space, curated daily, so you never miss an idea.",
+    "c1-title":"Thousands of inspirations",
+    "c1-text":"A daily stream of exclusive ideas and content, handpicked for you.",
+    "c2-title":"Daily freshness",
+    "c2-text":"A new batch of inspiration every day, never the same content twice.",
+    "c3-title":"Trends, early",
+    "c3-text":"Spot what matters before everyone else, right in your pocket.",
+    "c4-title":"Active community",
+    "c4-text":"Chat, share and connect with fellow enthusiasts every day.",
+    tag2:"The experience",
+    "h2-2":"Simple, direct, distraction-free",
+    "p2-2":"No algorithm, no ads, no noise: just the essentials, delivered where you already are — WhatsApp.",
+    f1:"Instant access after joining",
+    f2:"Hand-picked content",
+    f3:"Free, no commitment",
+    "h2-3":"Ready to join the adventure?",
+    "p2-3":"One click separates you from the DREKEND WRLD community.",
+    footer:"© 2026 DREKEND WRLD. All rights reserved."
+  },
+  es:{
+    brand:"DREKEND WRLD",
+    eyebrow:"Comunidad privada · renovada cada día",
+    "title-html":'DREKEND <span class="accent">WRLD</span>',
+    subtitle:"Únete a nuestra comunidad y descubre miles de inspiraciones exclusivas cada día.",
+    cta:"Únete a nuestro grupo de WhatsApp",
+    cta2:"Únete a nuestro grupo de WhatsApp",
+    meta:"miembros activos esta semana",
+    scroll:"scroll",
+    tag1:"Por qué unirte",
+    "h2-1":"Una comunidad pensada para la inspiración",
+    "p2-1":"Un espacio único, curado cada día, para que nunca te pierdas una idea.",
+    "c1-title":"Miles de inspiraciones",
+    "c1-text":"Un flujo diario de ideas y contenido exclusivo, seleccionado para ti.",
+    "c2-title":"Frescura diaria",
+    "c2-text":"Un nuevo lote de inspiraciones cada día, nunca el mismo contenido dos veces.",
+    "c3-title":"Tendencias antes que nadie",
+    "c3-text":"Descubre lo que importará antes que los demás, directo en tu bolsillo.",
+    "c4-title":"Comunidad activa",
+    "c4-text":"Conversa, comparte y conecta con otros entusiastas cada día.",
+    tag2:"La experiencia",
+    "h2-2":"Simple, directo, sin distracciones",
+    "p2-2":"Sin algoritmo, sin anuncios, sin ruido: solo lo esencial, entregado donde ya estás — WhatsApp.",
+    f1:"Acceso inmediato tras unirte",
+    f2:"Contenido seleccionado a mano",
+    f3:"Gratis, sin compromiso",
+    "h2-3":"¿Listo para unirte a la aventura?",
+    "p2-3":"Un solo clic te separa de la comunidad DREKEND WRLD.",
+    footer:"© 2026 DREKEND WRLD. Todos los derechos reservados."
+  }
+};
+
+function applyLang(lang){
+  document.documentElement.setAttribute('lang', lang);
+  document.documentElement.setAttribute('data-lang', lang);
+  const dict = translations[lang];
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    const key = el.getAttribute('data-i18n');
+    if(dict[key]) el.textContent = dict[key];
+  });
+  document.querySelectorAll('[data-i18n-html]').forEach(el=>{
+    const key = el.getAttribute('data-i18n-html');
+    if(dict[key+'-html']) el.innerHTML = dict[key+'-html'];
+  });
+  document.querySelectorAll('[data-lang-btn]').forEach(btn=>{
+    btn.classList.toggle('active', btn.getAttribute('data-lang-btn')===lang);
+  });
+  document.title = lang==='en' ? "DREKEND WRLD — Join the community" : lang==='es' ? "DREKEND WRLD — Únete a la comunidad" : "DREKEND WRLD — Rejoignez la communauté";
+}
+document.querySelectorAll('[data-lang-btn]').forEach(btn=>{
+  btn.addEventListener('click', ()=>applyLang(btn.getAttribute('data-lang-btn')));
+});
+
+/* ============ Nav scroll state ============ */
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', ()=>{
+  nav.classList.toggle('scrolled', window.scrollY > 40);
+});
+
+/* ============ Scroll reveal ============ */
+const revealEls = document.querySelectorAll('.reveal-up');
+const io = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){ e.target.classList.add('in-view'); io.unobserve(e.target); }
+  });
+},{threshold:0.15});
+revealEls.forEach(el=>io.observe(el));
+
+/* ============ Magnetic buttons ============ */
+document.querySelectorAll('.magnetic').forEach(btn=>{
+  btn.addEventListener('mousemove', (e)=>{
+    const r = btn.getBoundingClientRect();
+    const x = e.clientX - r.left - r.width/2;
+    const y = e.clientY - r.top - r.height/2;
+    btn.style.transform = `translate(${x*0.18}px, ${y*0.28}px)`;
+  });
+  btn.addEventListener('mouseleave', ()=>{ btn.style.transform = ''; });
+  btn.addEventListener('click', function(e){
+    const rect = this.getBoundingClientRect();
+    const ripple = document.createElement('span');
+    ripple.className='ripple';
+    const size = Math.max(rect.width, rect.height);
+    ripple.style.width = ripple.style.height = size+'px';
+    ripple.style.left = (e.clientX-rect.left-size/2)+'px';
+    ripple.style.top = (e.clientY-rect.top-size/2)+'px';
+    this.appendChild(ripple);
+    setTimeout(()=>ripple.remove(), 700);
+  });
+});
+
+/* ============ Card mouse glow ============ */
+document.querySelectorAll('.card').forEach(card=>{
+  card.addEventListener('mousemove', e=>{
+    const r = card.getBoundingClientRect();
+    card.style.setProperty('--mx', (e.clientX-r.left)+'px');
+    card.style.setProperty('--my', (e.clientY-r.top)+'px');
+  });
+});
+
+/* ============ Floating pin marks (signature motif, brand-safe) ============ */
+const pinField = document.getElementById('pin-field');
+const pinSVG = (x,y,size,delay,dur)=>`
+  <div class="pin-mark" style="left:${x}%; top:${y}%; width:${size}px; animation-delay:${delay}s; animation-duration:${dur}s;">
+    <svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none">
+      <path d="M12 2C7.6 2 4 5.4 4 9.6 4 15 12 22 12 22s8-7 8-12.4C20 5.4 16.4 2 12 2z" fill="url(#pg)"/>
+      <circle cx="12" cy="9.4" r="3" fill="#0B0D12" fill-opacity="0.35"/>
+    </svg>
+  </div>`;
+let pinsHTML = `<svg width="0" height="0"><defs><linearGradient id="pg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#3D8BFF"/><stop offset="100%" stop-color="#E60023"/></linearGradient></defs></svg>`;
+const positions = [[8,18,34],[88,10,26],[15,70,22],[92,62,30],[48,6,20],[70,80,26],[30,40,16],[80,35,18]];
+positions.forEach(([x,y,s],i)=>{ pinsHTML += pinSVG(x,y,s, i*0.6, 8+i%3); });
+pinField.innerHTML = pinsHTML;
+
+/* ============ Bubbles ============ */
+const heroEl = document.querySelector('.hero');
+for(let i=0;i<16;i++){
+  const b = document.createElement('div');
+  b.className='bubble';
+  const size = 6 + Math.random()*20;
+  b.style.width = b.style.height = size+'px';
+  b.style.left = Math.random()*100+'%';
+  b.style.bottom = '-40px';
+  b.style.animationDuration = (10+Math.random()*14)+'s';
+  b.style.animationDelay = (Math.random()*10)+'s';
+  heroEl.appendChild(b);
+}
+
+/* ============ Particles canvas (light points, mouse glow) ============ */
+const canvas = document.getElementById('particles-canvas');
+const ctx = canvas.getContext('2d');
+let W,H, particles=[];
+let mouse = {x:-9999,y:-9999};
+function resize(){
+  W = canvas.width = window.innerWidth;
+  H = canvas.height = document.querySelector('.hero').offsetHeight;
+}
+resize();
+window.addEventListener('resize', resize);
+window.addEventListener('mousemove', e=>{ mouse.x=e.clientX; mouse.y=e.clientY; });
+
+const PCOUNT = window.innerWidth < 700 ? 35 : 70;
+for(let i=0;i<PCOUNT;i++){
+  particles.push({
+    x:Math.random()*W, y:Math.random()*H,
+    r:0.6+Math.random()*1.8,
+    vx:(Math.random()-0.5)*0.15, vy:(Math.random()-0.5)*0.15,
+    a:0.2+Math.random()*0.5
+  });
+}
+let rafId;
+function animate(){
+  ctx.clearRect(0,0,W,H);
+  particles.forEach(p=>{
+    p.x += p.vx; p.y += p.vy;
+    if(p.x<0) p.x=W; if(p.x>W) p.x=0;
+    if(p.y<0) p.y=H; if(p.y>H) p.y=0;
+    const dx = mouse.x-p.x, dy=mouse.y-p.y;
+    const dist = Math.sqrt(dx*dx+dy*dy);
+    let glow = p.a;
+    if(dist < 160){ glow = Math.min(1, p.a + (1-dist/160)*0.6); }
+    ctx.beginPath();
+    ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+    ctx.fillStyle = `rgba(255,255,255,${glow})`;
+    ctx.fill();
+  });
+  rafId = requestAnimationFrame(animate);
+}
+animate();
+
+/* ============ Back to top ============ */
+document.getElementById('toTop').addEventListener('click', (e)=>{
+  e.preventDefault();
+  window.scrollTo({top:0, behavior:'smooth'});
+});
+</script>
+</body>
+</html>
